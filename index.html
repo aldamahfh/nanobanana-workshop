@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الثانوية ٣١ | أبدع مع نانو بنانا ✨ Create with Nano Banana</title>
+
+  <!-- تحميل الخطوط العربية والإنجليزية الفاخرة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'Tahoma', 'Arial', 'sans-serif'],
+            tajawal: ['Tajawal', 'Tahoma', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'sans-serif'],
+            serifAr: ['Amiri', 'serif'],
+          },
+          colors: {
+            royalDark: '#1e0a3c',
+            royalPurple: '#3b0764',
+            deepPurple: '#581c87',
+            vividPurple: '#7e22ce',
+            richGold: '#b45309',
+            warmGold: '#d97706',
+            brightGold: '#f59e0b',
+            sunYellow: '#facc15',
+            paleYellow: '#fef08a',
+            creamYellow: '#fefce8',
+            ivoryBg: '#fdfbf7',
+          },
+          boxShadow: {
+            royal: '0 24px 54px -14px rgba(30, 10, 60, 0.45)',
+            goldGlow: '0 12px 38px -6px rgba(245, 158, 11, 0.38)',
+            card: '0 12px 30px -6px rgba(59, 7, 100, 0.09)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* الأساسيات والخلفية العاجية المزخرفة بخفة */
+    body {
+      background-color: #fdfbf7;
+      background-image:
+        radial-gradient(at 10% 0%, rgba(250, 204, 21, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 100%, rgba(126, 34, 206, 0.07) 0px, transparent 50%);
+      color: #1e0a3c;
+      overflow-x: hidden;
+    }
+
+    /* إخفاء شريط التمرير مع بقاء القابلية للتمرير الأفقي في شريط الأقسام */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* انتقالات ظهور الأقسام */
+    .section-view {
+      display: none;
+    }
+    .section-view.active {
+      display: block;
+      animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatEmblem {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) scale(1.03);
+      }
+    }
+    .emblem-float {
+      animation: floatEmblem 4.4s ease-in-out infinite;
+    }
+
+    /* بطاقات القلب ثلاثية الأبعاد للمفاهيم */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+      min-height: 205px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 205px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border: 2px solid #f59e0b;
+    }
+    .flip-back {
+      background: linear-gradient(135deg, #3b0764 0%, #581c87 100%);
+      border: 2px solid #facc15;
+      transform: rotateY(180deg);
+    }
+
+    /* الإطار الملكي المزخرف لشهادة الشكر والإنجاز */
+    .certificate-frame {
+      background: radial-gradient(circle at center, #ffffff 50%, #fdfbf5 78%, #fef9c3 100%);
+      border: 14px solid #3b0764;
+      box-shadow:
+        inset 0 0 0 4px #d97706,
+        inset 0 0 0 11px #fef3c7,
+        inset 0 0 0 14px #581c87,
+        inset 0 0 0 17px #f59e0b,
+        0 25px 50px -12px rgba(30, 10, 60, 0.5);
+    }
+
+    /* إعدادات الطباعة الخاصة بالشهادة فقط */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+      }
+      #certificatePrintArea {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+        border: 12px solid #3b0764 !important;
+        box-shadow:
+          inset 0 0 0 4px #d97706,
+          inset 0 0 0 11px #fef3c7,
+          inset 0 0 0 14px #581c87,
+          inset 0 0 0 17px #f59e0b !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sunYellow selection:text-royalDark min-h-screen flex flex-col">
+
+  <!-- إشعار منبثق مخصص (Toast) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="bg-royalDark text-sunYellow border-2 border-brightGold px-5 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2.5">
+      <span id="toastIcon">✨</span>
+      <span id="toastText">تم التنفيذ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد بدء جلسة جديدة -->
+  <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-royalDark/70 backdrop-blur-sm p-4">
+    <div class="bg-white border-2 border-brightGold rounded-3xl max-w-md w-full p-6 shadow-2xl animate-[fadeSlideUp_0.2s_ease-out]">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-12 h-12 rounded-2xl bg-creamYellow text-royalPurple flex items-center justify-center text-2xl border border-brightGold">✨</span>
+        <h3 id="confirmTitle" class="text-xl font-extrabold text-royalDark">بدء جلسة جديدة؟</h3>
+      </div>
+      <p class="text-slate-600 text-sm leading-relaxed mb-6">
+        سيتم مسح الأفكار المضافة وإجابات الاختبار الحالية والعودة إلى شاشة البداية.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="cancelRestart" type="button" class="px-4 py-2.5 rounded-xl border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+          إلغاء
+        </button>
+        <button id="confirmRestart" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+          نعم، ابدأ من جديد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي الثابت بالبنفسجي الملكي والذهبي -->
+  <header id="topHeader" class="hidden sticky top-0 z-40 bg-gradient-to-l from-royalDark via-royalPurple to-deepPurple text-white shadow-xl border-b-2 border-brightGold/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-sunYellow/20 border border-brightGold/60 flex items-center justify-center text-sunYellow text-xl">✨</span>
+        <div>
+          <div class="font-black text-base sm:text-lg text-sunYellow leading-none">أبدع مع نانو بنانا</div>
+          <div class="font-en text-[11px] font-bold text-paleYellow/90 tracking-wide mt-0.5">الثانوية ٣١ • Create with Nano Banana</div>
+        </div>
+      </div>
+
+      <div id="whoBadge" class="mr-auto text-xs sm:text-sm bg-white/10 text-creamYellow px-3.5 py-1.5 rounded-full border border-brightGold/40 truncate max-w-[260px] sm:max-w-sm">
+        إعداد: هناء فيصل الحارثي
+      </div>
+
+      <button id="restartBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sunYellow/15 hover:bg-sunYellow/25 text-sunYellow border border-sunYellow/50 text-xs sm:text-sm font-bold transition">
+        جلسة جديدة
+      </button>
+    </div>
+
+    <!-- شريط التنقل بين أقسام الورشة -->
+    <nav id="mainNav" aria-label="أقسام الورشة" class="max-w-6xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+    </nav>
+
+    <!-- شريط التقدم الذهبي الأصفر -->
+    <div class="h-1.5 w-full bg-royalDark">
+      <div id="progressBar" class="h-full bg-gradient-to-l from-sunYellow via-brightGold to-richGold transition-all duration-500" style="width: 14.28%"></div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1">
+
+    <!-- ==================== 1. شاشة البداية (start) ==================== -->
+    <section id="start" class="section-view active">
+      <div class="max-w-6xl mx-auto px-4 pt-6 pb-10 sm:pt-8 sm:pb-12">
+        <!-- ترويسة المدرسة في أعلى الصفحة -->
+        <div class="text-center mb-6 sm:mb-8">
+          <div class="inline-block px-8 py-3 rounded-2xl bg-gradient-to-l from-creamYellow via-white to-creamYellow border-2 border-brightGold shadow-card">
+            <span class="block text-3xl sm:text-5xl font-black text-royalPurple tracking-wide">
+              الثانوية ٣١
+            </span>
+          </div>
+        </div>
+
+        <!-- بطاقة الهيرو الرئيسية -->
+        <div class="relative overflow-hidden bg-gradient-to-bl from-royalDark via-royalPurple to-deepPurple text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-royal border-2 border-brightGold/80 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sunYellow/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-brightGold/20 blur-3xl pointer-events-none"></div>
+
+          <div class="lg:col-span-7 space-y-5 relative z-10">
+            <span class="inline-flex items-center gap-2 bg-sunYellow/15 backdrop-blur-sm border border-sunYellow/50 text-sunYellow text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full">
+              <span>✨</span>
+              <span>ورشة تقنية • إبداع بصري • ذكاء اصطناعي</span>
+            </span>
+
+            <div class="space-y-2">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                أبدع مع <span class="text-sunYellow">نانو بنانا</span>
+              </h1>
+              <p class="font-en text-xl sm:text-2xl lg:text-3xl font-extrabold text-paleYellow tracking-wide">
+                Create with Nano Banana
+              </p>
+
+              <!-- التسلسل التعريفي الرسمي -->
+              <div class="mt-4 pt-3.5 border-t border-brightGold/40 space-y-1.5 text-creamYellow">
+                <div class="text-base sm:text-lg font-bold text-paleYellow">
+                  إعداد المعلمة: <span class="text-white font-extrabold">هناء فيصل الحارثي</span>
+                </div>
+                <div class="text-base sm:text-lg font-bold text-paleYellow">
+                  مديرة المدرسة: <span class="text-white font-extrabold">عبير العبادي</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-purple-100/95 text-sm sm:text-base leading-relaxed max-w-xl">
+              من الفكرة إلى الصورة: تعرّف على أداة توليد الصور بالذكاء الاصطناعي، واكتشف كيف تحوّل وصفك بالكلمات إلى عمل بصري احترافي ومبتكر.
+            </p>
+
+            <!-- نموذج تسجيل الجلسة -->
+            <form id="loginForm" class="bg-white/95 backdrop-blur text-royalDark rounded-2xl p-5 sm:p-6 shadow-2xl border-2 border-brightGold max-w-lg space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="participantNameInput" class="block text-xs sm:text-sm font-extrabold text-royalPurple mb-1.5">
+                    الاسم الكامل <span class="text-red-600">*</span>
+                  </label>
+                  <input id="participantNameInput" type="text" required placeholder="اكتب الاسم الكامل هنا (يظهر في الشهادة)"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 bg-creamYellow/50 font-bold text-royalDark focus:outline-none focus:ring-2 focus:ring-brightGold transition" />
+                </div>
+
+                <div>
+                  <label for="audienceSelect" class="block text-xs sm:text-sm font-extrabold text-royalPurple mb-1.5">
+                    الفئة المستهدفة
+                  </label>
+                  <select id="audienceSelect"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 bg-white font-bold text-royalDark focus:outline-none focus:ring-2 focus:ring-brightGold transition">
+                    <option value="طالب/ة">طالب/ة</option>
+                    <option value="معلم/ة">معلم/ة</option>
+                    <option value="إداري/ة">إداري/ة</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <button type="submit"
+                  class="w-full px-7 py-3.5 rounded-xl bg-gradient-to-l from-royalPurple via-vividPurple to-warmGold hover:opacity-95 text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2 border border-sunYellow/60">
+                  <span>ابدأ الورشة ←</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- شعار إبداعي هندسي -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center relative z-10">
+            <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-sunYellow/25 via-brightGold/20 to-vividPurple/30 border-2 border-sunYellow/60 flex items-center justify-center shadow-goldGlow p-6">
+              <div class="emblem-float w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-gradient-to-br from-royalDark via-royalPurple to-deepPurple border-2 border-sunYellow flex flex-col items-center justify-center shadow-2xl p-4">
+                <svg class="w-20 h-20 sm:w-24 sm:h-24 text-sunYellow drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 6L37.5 23.5L55 29L37.5 34.5L32 52L26.5 34.5L9 29L26.5 23.5L32 6Z" fill="url(#goldGrad)" stroke="#fef08a" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M49 9L51 15L57 17L51 19L49 25L47 19L41 17L47 15L49 9Z" fill="#facc15"/>
+                  <path d="M15 41L16.8 46.2L22 48L16.8 49.8L15 55L13.2 49.8L8 48L13.2 46.2L15 41Z" fill="#fef08a"/>
+                  <defs>
+                    <linearGradient id="goldGrad" x1="9" y1="6" x2="55" y2="52" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fef08a"/>
+                      <stop offset="0.5" stop-color="#facc15"/>
+                      <stop offset="1" stop-color="#d97706"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="font-en text-[11px] font-extrabold text-paleYellow tracking-widest uppercase mt-2">AI Prompt Craft</span>
+              </div>
+            </div>
+            <div class="mt-4 px-5 py-1.5 rounded-full bg-royalDark/90 border border-brightGold/60 text-sunYellow text-xs font-en font-extrabold tracking-widest uppercase">
+              Gemini • Nano Banana Workshop
+            </div>
+          </div>
+        </div>
+
+        <!-- البطاقات التعريفية الثلاث -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <div class="bg-white border-2 border-brightGold/40 rounded-2xl p-6 shadow-card hover:-translate-y-1 transition">
+            <span class="inline-block bg-creamYellow border border-brightGold text-royalDark font-extrabold text-xs px-3.5 py-1 rounded-full mb-3">💡 الفكرة</span>
+            <h3 class="text-xl font-extrabold text-royalPurple mb-2">خيالك هو البداية</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">اكتب وصفًا واضحًا ودقيقًا، ثم استخدم الأداة لتحويله إلى صورة حقيقية معبّرة.</p>
+          </div>
+
+          <div class="bg-white border-2 border-brightGold/40 rounded-2xl p-6 shadow-card hover:-translate-y-1 transition">
+            <span class="inline-block bg-creamYellow border border-brightGold text-royalDark font-extrabold text-xs px-3.5 py-1 rounded-full mb-3">✍️ المهارة</span>
+            <h3 class="text-xl font-extrabold text-royalPurple mb-2">هندسة الأوامر</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">تعلّم تحديد الموضوع والأسلوب والخلفية والإضاءة والتكوين باحترافية.</p>
+          </div>
+
+          <div class="bg-white border-2 border-brightGold/40 rounded-2xl p-6 shadow-card hover:-translate-y-1 transition">
+            <span class="inline-block bg-creamYellow border border-brightGold text-royalDark font-extrabold text-xs px-3.5 py-1 rounded-full mb-3">🛡️ المسؤولية</span>
+            <h3 class="text-xl font-extrabold text-royalPurple mb-2">إبداع آمن</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">احترم الخصوصية والحقوق، وتحقق من المعلومات قبل نشر أي تصميم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. بطاقة البرنامج (card) ==================== -->
+    <section id="card" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-royalPurple">بطاقة البرنامج</h2>
+            <p class="text-xs sm:text-sm font-bold text-richGold mt-0.5">الثانوية ٣١ • إعداد المعلمة: هناء فيصل الحارثي • مديرة المدرسة: عبير العبادي</p>
+          </div>
+          <span class="text-xs font-extrabold bg-creamYellow border border-brightGold text-royalDark px-3.5 py-1.5 rounded-full">نظرة عامة على الورشة</span>
+        </div>
+
+        <!-- 4 بطاقات معلومات البرنامج -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-card">
+            <span class="text-xs font-bold text-slate-500 block mb-1">نوع البرنامج</span>
+            <h3 class="text-lg font-extrabold text-royalDark">ورشة عمل تفاعلية</h3>
+          </div>
+          <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-card">
+            <span class="text-xs font-bold text-slate-500 block mb-1">المجال</span>
+            <h3 class="text-lg font-extrabold text-royalDark">الذكاء الاصطناعي والإبداع الرقمي</h3>
+          </div>
+          <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-card">
+            <span class="text-xs font-bold text-slate-500 block mb-1">الفئة المستهدفة</span>
+            <h3 id="audienceDisplay" class="text-lg font-extrabold text-warmGold">طالب/ة</h3>
+          </div>
+          <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-card">
+            <span class="text-xs font-bold text-slate-500 block mb-1">الزمن المقترح</span>
+            <h3 class="text-lg font-extrabold text-royalDark">45–50 دقيقة</h3>
+          </div>
+        </div>
+
+        <!-- اقتباس تعريفي بارز -->
+        <div class="bg-gradient-to-l from-royalDark to-royalPurple text-white border-r-4 border-sunYellow rounded-2xl p-5 sm:p-6 shadow-card">
+          <p class="text-lg sm:text-xl font-extrabold leading-relaxed text-creamYellow">
+            نانو بنانا (<span class="font-en text-sunYellow">Nano Banana</span>) أداة لتوليد الصور بالذكاء الاصطناعي ضمن منظومة Gemini؛ تصوغ الفكرة بالكلمات، وتعمل الأداة على إنتاج صورة تعبّر عنها فورًا.
+          </p>
+        </div>
+
+        <!-- الأهداف + المخرج والتجهيزات + الخطة الزمنية -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+            <h3 class="text-xl font-extrabold text-royalPurple mb-3 flex items-center gap-2">
+              <span>🎯</span><span>الأهداف</span>
+            </h3>
+            <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li>التعرّف على مفهوم توليد الصور بالذكاء الاصطناعي.</li>
+              <li>تمييز عناصر الأمر النصي الجيد بدقة.</li>
+              <li>كتابة وصف إبداعي متكامل وتقييم جودته عمليًا.</li>
+              <li>تطبيق مبادئ الاستخدام المسؤول والآمن.</li>
+            </ol>
+          </div>
+
+          <div class="bg-creamYellow border-2 border-brightGold/80 rounded-2xl p-6 shadow-card space-y-4">
+            <div>
+              <h3 class="text-xl font-extrabold text-royalDark mb-2 flex items-center gap-2">
+                <span>🏆</span><span>المخرج النهائي</span>
+              </h3>
+              <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                صياغة أمر نصي احترافي جاهز للتطبيق، وتقييمه وفق معايير الجودة، وإصدار شهادة إنجاز الورشة.
+              </p>
+            </div>
+            <hr class="border-brightGold/50" />
+            <div>
+              <h3 class="text-xl font-extrabold text-royalDark mb-2 flex items-center gap-2">
+                <span>💻</span><span>التجهيزات</span>
+              </h3>
+              <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                جهاز متصل بالإنترنت، شاشة عرض، ودفتر لتدوين الأفكار. يراعى الالتزام بسياسة العمر والحسابات المعتمدة.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+            <h3 class="text-xl font-extrabold text-royalPurple mb-3 flex items-center gap-2">
+              <span>⏱️</span><span>الخطة الزمنية</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm sm:text-base">
+              <li class="flex items-center justify-between bg-purple-50/70 px-3.5 py-2 rounded-xl border border-purple-100">
+                <span class="font-bold text-royalDark">التمهيد</span>
+                <span class="bg-sunYellow text-royalDark font-extrabold px-2.5 py-0.5 rounded-full text-xs">5 د</span>
+              </li>
+              <li class="flex items-center justify-between bg-purple-50/70 px-3.5 py-2 rounded-xl border border-purple-100">
+                <span class="font-bold text-royalDark">التعرف على المفاهيم</span>
+                <span class="bg-sunYellow text-royalDark font-extrabold px-2.5 py-0.5 rounded-full text-xs">8 د</span>
+              </li>
+              <li class="flex items-center justify-between bg-purple-50/70 px-3.5 py-2 rounded-xl border border-purple-100">
+                <span class="font-bold text-royalDark">مختبر بناء الأوامر</span>
+                <span class="bg-sunYellow text-royalDark font-extrabold px-2.5 py-0.5 rounded-full text-xs">12 د</span>
+              </li>
+              <li class="flex items-center justify-between bg-purple-50/70 px-3.5 py-2 rounded-xl border border-purple-100">
+                <span class="font-bold text-royalDark">التطبيق الإبداعي</span>
+                <span class="bg-sunYellow text-royalDark font-extrabold px-2.5 py-0.5 rounded-full text-xs">12 د</span>
+              </li>
+              <li class="flex items-center justify-between bg-purple-50/70 px-3.5 py-2 rounded-xl border border-purple-100">
+                <span class="font-bold text-royalDark">التقييم وشهادة الإنجاز</span>
+                <span class="bg-sunYellow text-royalDark font-extrabold px-2.5 py-0.5 rounded-full text-xs">8 د</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="start" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → شاشة البداية
+          </button>
+          <button type="button" data-go="intro" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            التمهيد ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. التمهيد (intro) ==================== -->
+    <section id="intro" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <div class="timer-widget inline-flex flex-wrap items-center gap-3 bg-creamYellow border-2 border-brightGold px-4 py-2.5 rounded-2xl shadow-sm" data-minutes="5">
+          <span class="text-xl">⏱️</span>
+          <strong class="timer-display text-2xl font-black text-royalDark tabular-nums tracking-wider">05:00</strong>
+          <button type="button" class="timer-toggle px-4 py-1.5 rounded-xl bg-royalPurple hover:bg-deepPurple text-sunYellow font-bold text-sm transition">تشغيل</button>
+          <button type="button" class="timer-reset px-3.5 py-1.5 rounded-xl bg-white border border-brightGold text-royalDark font-bold text-sm hover:bg-amber-50 transition">إعادة</button>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-royalPurple mb-2">التمهيد: لو استطعتَ تخيّل صورة…</h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            سؤال التفاعل: لو أمكنك تحويل فكرة واحدة إلى صورة، ماذا ستختار؟ أضف الكلمات إلى لوحة الأفكار.
+          </p>
+        </div>
+
+        <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-card space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="ideaInput" type="text" placeholder="مثال: مدينة معلّقة بين الغيوم..."
+              class="flex-1 px-4 py-3 rounded-xl border border-purple-200 bg-purple-50/30 focus:outline-none focus:ring-2 focus:ring-brightGold transition" />
+            <button id="addIdeaBtn" type="button"
+              class="px-6 py-3 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-sm transition whitespace-nowrap">
+              + إضافة الفكرة
+            </button>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-royalPurple">لوحة أفكار المشاركين</span>
+              <span id="ideasCount" class="text-xs font-bold text-warmGold">0 أفكار</span>
+            </div>
+            <div id="ideasBoard" class="min-h-[100px] bg-creamYellow/70 border-2 border-dashed border-brightGold rounded-2xl p-4 flex flex-wrap gap-2.5 items-center">
+              <span class="text-slate-500 text-sm">ستظهر الأفكار هنا على شكل بطاقات تفاعلية…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 flex items-start gap-3.5">
+          <span class="text-2xl">🤔</span>
+          <div>
+            <h3 class="font-extrabold text-royalPurple text-base mb-1">سؤال افتتاحي للنقاش:</h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              هل تكفي كلمة <strong>«قطة»</strong> للحصول على الصورة التي نتخيلها؟ ما التفاصيل التي نحتاج إلى إضافتها؟
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="card" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → السابق
+          </button>
+          <button type="button" data-go="concepts" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            المفاهيم ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. المفاهيم الأساسية (concepts) ==================== -->
+    <section id="concepts" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <div class="timer-widget inline-flex flex-wrap items-center gap-3 bg-creamYellow border-2 border-brightGold px-4 py-2.5 rounded-2xl shadow-sm" data-minutes="8">
+          <span class="text-xl">⏱️</span>
+          <strong class="timer-display text-2xl font-black text-royalDark tabular-nums tracking-wider">08:00</strong>
+          <button type="button" class="timer-toggle px-4 py-1.5 rounded-xl bg-royalPurple hover:bg-deepPurple text-sunYellow font-bold text-sm transition">تشغيل</button>
+          <button type="button" class="timer-reset px-3.5 py-1.5 rounded-xl bg-white border border-brightGold text-royalDark font-bold text-sm hover:bg-amber-50 transition">إعادة</button>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-royalPurple mb-2">المفاهيم الأساسية</h2>
+          <p class="text-slate-600 text-base">اضغط على البطاقات الذهبية (أو استخدم Enter / Space) لكشف التعريف، ثم ناقش الأمثلة.</p>
+        </div>
+
+        <div id="flipCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        </div>
+
+        <div class="pt-4">
+          <h3 class="text-xl font-extrabold text-royalPurple mb-4">كيف تعمل الفكرة؟</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+              <span class="w-9 h-9 rounded-xl bg-royalPurple text-sunYellow font-black flex items-center justify-center mb-3">١</span>
+              <h4 class="text-lg font-extrabold text-royalDark mb-1.5">الفكرة</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">حدد ما الذي تريد رؤيته في الصورة بوضوح.</p>
+            </div>
+            <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+              <span class="w-9 h-9 rounded-xl bg-royalPurple text-sunYellow font-black flex items-center justify-center mb-3">٢</span>
+              <h4 class="text-lg font-extrabold text-royalDark mb-1.5">الوصف</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">أضف التفاصيل المرئية مثل اللون والمكان والأسلوب.</p>
+            </div>
+            <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+              <span class="w-9 h-9 rounded-xl bg-royalPurple text-sunYellow font-black flex items-center justify-center mb-3">٣</span>
+              <h4 class="text-lg font-extrabold text-royalDark mb-1.5">التطبيق والتحسين</h4>
+              <p class="text-slate-600 text-sm leading-relaxed">انسخ الوصف إلى أداة الذكاء الاصطناعي، ثم حسّن صياغته للوصول لأدق نتيجة.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="intro" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → السابق
+          </button>
+          <button type="button" data-go="prompt" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            مختبر بناء الأوامر ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. مختبر بناء وتحليل الأوامر الاحترافية (prompt) ==================== -->
+    <section id="prompt" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <div class="timer-widget inline-flex flex-wrap items-center gap-3 bg-creamYellow border-2 border-brightGold px-4 py-2.5 rounded-2xl shadow-sm" data-minutes="12">
+          <span class="text-xl">⏱️</span>
+          <strong class="timer-display text-2xl font-black text-royalDark tabular-nums tracking-wider">12:00</strong>
+          <button type="button" class="timer-toggle px-4 py-1.5 rounded-xl bg-royalPurple hover:bg-deepPurple text-sunYellow font-bold text-sm transition">تشغيل</button>
+          <button type="button" class="timer-reset px-3.5 py-1.5 rounded-xl bg-white border border-brightGold text-royalDark font-bold text-sm hover:bg-amber-50 transition">إعادة</button>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-royalPurple mb-2">مختبر بناء وتحليل الأوامر الإبداعية</h2>
+          <p class="text-slate-600 text-base">الأمر النصي (Prompt) هو الوصف الذي تكتبه لتوضيح الصورة المطلوب إنشاؤها. صِغ أمرك هنا، قيّم جودته، ثم انسخه لتطبيقه في نانو بنانا (Gemini).</p>
+        </div>
+
+        <!-- تركيبة الأمر الجيد -->
+        <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+          <h3 class="text-lg font-extrabold text-royalDark mb-4">العناصر الخمسة للأمر النصي الاحترافي</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-4">
+              <span class="text-xs font-extrabold text-richGold block mb-1">١. الموضوع</span>
+              <p class="text-sm font-bold text-royalDark">ما العنصر الأساسي؟</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-4">
+              <span class="text-xs font-extrabold text-richGold block mb-1">٢. المشهد</span>
+              <p class="text-sm font-bold text-royalDark">أين يوجد؟ وماذا يفعل؟</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-4">
+              <span class="text-xs font-extrabold text-richGold block mb-1">٣. الأسلوب</span>
+              <p class="text-sm font-bold text-royalDark">واقعي، كرتوني، 3D، مائي…</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-4">
+              <span class="text-xs font-extrabold text-richGold block mb-1">٤. التفاصيل</span>
+              <p class="text-sm font-bold text-royalDark">الألوان، الإضاءة، الزاوية.</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-100 rounded-xl p-4">
+              <span class="text-xs font-extrabold text-richGold block mb-1">٥. التكوين</span>
+              <p class="text-sm font-bold text-royalDark">أفقي، عمودي، أو مربع.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- مقارنة قبل وبعد -->
+        <div>
+          <h3 class="text-lg font-extrabold text-royalDark mb-3">مثال تطبيقي: الفرق بين الوصف العام والوصف الدقيق</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border border-purple-200 rounded-2xl p-5 shadow-card">
+              <span class="inline-block bg-slate-100 text-slate-700 font-bold text-xs px-3 py-1 rounded-full mb-2">وصف عام (ضعيف)</span>
+              <p class="font-extrabold text-royalDark text-base mb-1">«ارسم حديقة»</p>
+              <p class="text-slate-500 text-sm">وصف مختصر يترك للذكاء الاصطناعي تخمين الأسلوب والألوان والتكوين.</p>
+            </div>
+            <div class="bg-creamYellow border-2 border-brightGold rounded-2xl p-5 shadow-card">
+              <span class="inline-block bg-sunYellow text-royalDark font-extrabold text-xs px-3 py-1 rounded-full mb-2">وصف متكامل (احترافي)</span>
+              <p class="font-extrabold text-royalDark text-sm sm:text-base leading-relaxed">
+                «أنشئ صورة لحديقة تعليمية مستقبلية وقت الشروق، تتوسطها أشجار خضراء وممرات زجاجية، بأسلوب ثلاثي الأبعاد، ألوان مبهجة وإضاءة ناعمة، تكوين أفقي.»
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- أداة بناء وتقييم الأمر النصي التفاعلية -->
+        <div class="bg-gradient-to-br from-white via-purple-50/40 to-creamYellow/70 border-2 border-brightGold rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🪄</span>
+              <div>
+                <h3 class="text-xl font-black text-royalDark">مُنشئ ومُحلل الأوامر النصية الذكي</h3>
+                <p class="text-xs text-slate-600">املأ الحقول لبناء أمر احترافي متكامل، وافحص مقياس قوته قبل نسخه إلى تطبيق Gemini</p>
+              </div>
+            </div>
+            <span class="bg-royalPurple text-sunYellow text-xs font-en font-extrabold px-3.5 py-1 rounded-full border border-brightGold/50">
+              Smart Prompt Builder
+            </span>
+          </div>
+
+          <!-- قوالب سريعة للإلهام -->
+          <div class="bg-white/90 border border-purple-200 rounded-2xl p-4 space-y-2.5">
+            <span class="text-xs font-extrabold text-royalPurple block">⚡ قوالب إلهام سريعة (اضغط لتعبئة الحقول تلقائيًا):</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="preset-btn px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-creamYellow border border-purple-200 text-royalDark font-bold text-xs transition"
+                data-subject="مكتبة مدرسية مستقبلية" data-scene="طلاب يتصفحون كتبًا رقمية ثلاثية الأبعاد" data-style="ثلاثي الأبعاد 3D" data-light="إضاءة دافئة مع ألوان بنفسجية وذهبية مبهجة" data-ratio="16:9">
+                📚 مكتبة المستقبل
+              </button>
+              <button type="button" class="preset-btn px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-creamYellow border border-purple-200 text-royalDark font-bold text-xs transition"
+                data-subject="روبوت تعليمي لطيف" data-scene="يشرح تجربة كيميائية في مختبر العلوم" data-style="رسوم توضيحية" data-light="ألوان زاهية وواضحة مع خلفية نظيفة" data-ratio="1:1">
+                🤖 روبوت المختبر
+              </button>
+              <button type="button" class="preset-btn px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-creamYellow border border-purple-200 text-royalDark font-bold text-xs transition"
+                data-subject="واحة نخيل سعودية" data-scene="تحت سماء مرصعة بالنجوم وقت الغروب" data-style="تصوير واقعي" data-light="إضاءة ذهبية سينمائية وتفاصيل عالية الدقة" data-ratio="9:16">
+                🌴 واحة الغروب
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="promptSubject" class="block text-sm font-extrabold text-royalPurple mb-1.5">١. الموضوع الأساسي <span class="text-red-600">*</span></label>
+              <input id="promptSubject" type="text" placeholder="مثال: مكتبة مستقبلية"
+                class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white focus:outline-none focus:ring-2 focus:ring-brightGold transition" />
+            </div>
+
+            <div>
+              <label for="promptScene" class="block text-sm font-extrabold text-royalPurple mb-1.5">٢. المكان أو المشهد <span class="text-red-600">*</span></label>
+              <input id="promptScene" type="text" placeholder="مثال: وسط غابة مضيئة"
+                class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white focus:outline-none focus:ring-2 focus:ring-brightGold transition" />
+            </div>
+
+            <div>
+              <label for="promptStyle" class="block text-sm font-extrabold text-royalPurple mb-1.5">٣. الأسلوب الفني</label>
+              <select id="promptStyle"
+                class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white font-bold text-royalDark focus:outline-none focus:ring-2 focus:ring-brightGold transition">
+                <option value="تصوير واقعي">تصوير واقعي</option>
+                <option value="رسوم توضيحية">رسوم توضيحية</option>
+                <option value="ثلاثي الأبعاد 3D">ثلاثي الأبعاد 3D</option>
+                <option value="ألوان مائية">ألوان مائية</option>
+                <option value="ملصق تعليمي حديث">ملصق تعليمي حديث</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="promptRatio" class="block text-sm font-extrabold text-royalPurple mb-1.5">٥. نسبة الأبعاد والتكوين</label>
+              <select id="promptRatio"
+                class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white font-bold text-royalDark focus:outline-none focus:ring-2 focus:ring-brightGold transition">
+                <option value="16:9">أفقي عريض (16:9)</option>
+                <option value="1:1">مربع متوازن (1:1)</option>
+                <option value="9:16">عمودي طولي (9:16)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="promptLight" class="block text-sm font-extrabold text-royalPurple mb-1.5">٤. الألوان والإضاءة والتفاصيل الإضافية</label>
+            <input id="promptLight" type="text" placeholder="مثال: ألوان ذهبية وبنفسجية دافئة، إضاءة شروق ناعمة، تفاصيل دقيقة"
+              class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white focus:outline-none focus:ring-2 focus:ring-brightGold transition" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="buildPromptBtn" type="button"
+              class="px-6 py-3 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold text-sm shadow-md transition">
+              🪄 صياغة الأمر النصي الاحترافي
+            </button>
+            <button id="clearPromptBtn" type="button"
+              class="px-4 py-3 rounded-xl bg-white hover:bg-purple-50 border border-purple-200 text-royalPurple font-bold text-sm transition">
+              مسح الحقول
+            </button>
+          </div>
+
+          <!-- مربع الأمر النصي القابل للتعديل المباشر -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="finalPromptEditor" class="block text-sm font-extrabold text-royalDark">
+                الأمر النصي النهائي (يمكنك الكتابة أو التعديل مباشرة هنا):
+              </label>
+              <span id="promptQualityBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                مقياس جودة الأمر: بانتظار الكتابة
+              </span>
+            </div>
+            <textarea id="finalPromptEditor" rows="3" placeholder="اكتب وصف الصورة هنا أو اضغط على (صياغة الأمر النصي الاحترافي) أعلاه..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 bg-white font-bold text-royalDark focus:outline-none focus:ring-2 focus:ring-brightGold transition"></textarea>
+            <p id="promptFeedbackHint" class="text-xs font-bold text-royalPurple">
+              نصيحة: كلما شمل الوصف (الموضوع + المكان + الأسلوب + الإضاءة + التكوين) كانت النتيجة أدق وأجمل.
+            </p>
+          </div>
+
+          <!-- أزرار النسخ والتطبيق العملي في Gemini -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button id="copyPromptBtn" type="button"
+              class="py-3.5 px-6 rounded-2xl bg-sunYellow hover:bg-brightGold text-royalDark font-black text-base shadow-md border border-warmGold transition flex items-center justify-center gap-2">
+              <span>📋 نسخ الأمر النصي</span>
+            </button>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"
+              class="py-3.5 px-6 rounded-2xl bg-gradient-to-l from-royalDark via-royalPurple to-deepPurple hover:opacity-95 text-sunYellow font-black text-base shadow-md border border-brightGold transition flex items-center justify-center gap-2 text-center">
+              <span>🚀 افتح نانو بنانا (Gemini) للصق الأمر ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="concepts" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → السابق
+          </button>
+          <button type="button" data-go="practice" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            التطبيق الإبداعي ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. التطبيق الإبداعي (practice) ==================== -->
+    <section id="practice" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <div class="timer-widget inline-flex flex-wrap items-center gap-3 bg-creamYellow border-2 border-brightGold px-4 py-2.5 rounded-2xl shadow-sm" data-minutes="12">
+          <span class="text-xl">⏱️</span>
+          <strong class="timer-display text-2xl font-black text-royalDark tabular-nums tracking-wider">12:00</strong>
+          <button type="button" class="timer-toggle px-4 py-1.5 rounded-xl bg-royalPurple hover:bg-deepPurple text-sunYellow font-bold text-sm transition">تشغيل</button>
+          <button type="button" class="timer-reset px-3.5 py-1.5 rounded-xl bg-white border border-brightGold text-royalDark font-bold text-sm hover:bg-amber-50 transition">إعادة</button>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-royalPurple mb-2">التطبيق الإبداعي</h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            اختر فكرة مناسبة للبيئة التعليمية، ثم اضغط على «نقل إلى المختبر» لتعديلها ونسخها وتجربتها عمليًا!
+          </p>
+        </div>
+
+        <!-- 3 بطاقات تحديات تفاعلية -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white border-2 border-purple-200 rounded-2xl p-6 shadow-card flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-3xl block mb-2">💧</span>
+              <h3 class="text-lg font-extrabold text-royalPurple mb-2">تحدي: ملصق علمي</h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                صمم وصفًا لملصق تعليمي عن ترشيد الماء، بألوان زرقاء، ورسوم واضحة، ومساحة منظمة للعنوان.
+              </p>
+            </div>
+            <button type="button" data-ratio="9:16" data-challenge="أنشئ صورة لملصق تعليمي عن ترشيد استهلاك الماء، بألوان زرقاء صافية ولمسات ذهبية، ورسوم ثلاثية الأبعاد واضحة لقطرة ماء تحتضن الطبيعة، مع مساحة عليا منظمة للعنوان، تكوين عمودي"
+              class="challenge-trigger-btn w-full py-2.5 px-4 rounded-xl bg-creamYellow hover:bg-paleYellow border-2 border-brightGold text-royalDark font-extrabold text-sm transition">
+              ✨ نقل هذا التحدي إلى المختبر
+            </button>
+          </div>
+
+          <div class="bg-white border-2 border-purple-200 rounded-2xl p-6 shadow-card flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-3xl block mb-2">🌿</span>
+              <h3 class="text-lg font-extrabold text-royalPurple mb-2">تحدي: مدينة المستقبل</h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                صف مدينة صديقة للبيئة تعتمد على الطاقة الشمسية والمساحات الخضراء.
+              </p>
+            </div>
+            <button type="button" data-ratio="16:9" data-challenge="أنشئ صورة لمدينة مستقبلية صديقة للبيئة تعتمد على الطاقة الشمسية والحدائق المعلقة والمساحات الخضراء الواسعة، بأسلوب ثلاثي الأبعاد سينمائي، إضاءة شروق دافئة، تكوين أفقي"
+              class="challenge-trigger-btn w-full py-2.5 px-4 rounded-xl bg-creamYellow hover:bg-paleYellow border-2 border-brightGold text-royalDark font-extrabold text-sm transition">
+              ✨ نقل هذا التحدي إلى المختبر
+            </button>
+          </div>
+
+          <div class="bg-white border-2 border-purple-200 rounded-2xl p-6 shadow-card flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-3xl block mb-2">🚀</span>
+              <h3 class="text-lg font-extrabold text-royalPurple mb-2">تحدي: غلاف قصة</h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                اكتب وصفًا لغلاف قصة خيالية عن رحلة إلى الفضاء، دون استخدام شخصيات محمية بحقوق الغير.
+              </p>
+            </div>
+            <button type="button" data-ratio="9:16" data-challenge="أنشئ صورة لغلاف قصة خيالية ملهمة عن رحلة علمية إلى الفضاء بين النجوم الذهبية والكواكب البنفسجية المضيئة، بأسلوب رسوم توضيحية ساحرة، تكوين عمودي"
+              class="challenge-trigger-btn w-full py-2.5 px-4 rounded-xl bg-creamYellow hover:bg-paleYellow border-2 border-brightGold text-royalDark font-extrabold text-sm transition">
+              ✨ نقل هذا التحدي إلى المختبر
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5">
+          <h3 class="font-extrabold text-royalPurple text-base mb-1.5">✅ معايير مراجعة النتيجة:</h3>
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+            هل تعبّر عن الفكرة؟ هل التفاصيل واضحة؟ هل التكوين مناسب؟ هل توجد أخطاء في النصوص أو المعلومات؟ لا تعتمد على الصورة وحدها لإثبات معلومة علمية.
+          </p>
+        </div>
+
+        <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+          <label for="reflectionInput" class="block text-lg font-extrabold text-royalDark mb-2">
+            ✍️ اكتب انعكاسك على التجربة
+          </label>
+          <textarea id="reflectionInput" rows="3" placeholder="ما التفصيل الذي حسّن فكرتك؟ وما الذي ستغيّره في الأمر؟"
+            class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-purple-50/30 focus:outline-none focus:ring-2 focus:ring-brightGold transition"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="prompt" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → السابق
+          </button>
+          <button type="button" data-go="safety" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            الاستخدام المسؤول ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. الاستخدام المسؤول (safety) ==================== -->
+    <section id="safety" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-royalPurple mb-2">الإبداع المسؤول والآمن</h2>
+          <p class="text-slate-600 text-base">استخدم أدوات الذكاء الاصطناعي بوعي واحترام للآخرين.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+            <span class="text-2xl block mb-2">🔒</span>
+            <h3 class="text-lg font-extrabold text-royalDark mb-2">الخصوصية</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">لا تشارك بياناتك الشخصية أو صور الآخرين دون إذن مناسب.</p>
+          </div>
+
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+            <span class="text-2xl block mb-2">⚖️</span>
+            <h3 class="text-lg font-extrabold text-royalDark mb-2">الحقوق</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">احترم حقوق الملكية الفكرية، ولا تنسب عمل الأداة إلى فنان آخر.</p>
+          </div>
+
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+            <span class="text-2xl block mb-2">🔍</span>
+            <h3 class="text-lg font-extrabold text-royalDark mb-2">التحقق</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">قد تحتوي الصور على أخطاء أو تفاصيل غير دقيقة؛ تحقق قبل استخدامها تعليميًا.</p>
+          </div>
+
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card">
+            <span class="text-2xl block mb-2">💡</span>
+            <h3 class="text-lg font-extrabold text-royalDark mb-2">الشفافية</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">وضّح أن الصورة مولّدة بالذكاء الاصطناعي عندما يكون ذلك مهمًا للسياق.</p>
+          </div>
+        </div>
+
+        <div class="bg-creamYellow border-r-4 border-warmGold rounded-2xl p-5 sm:p-6 shadow-card">
+          <h3 class="font-extrabold text-royalDark text-base mb-1.5 flex items-center gap-2">
+            <span>⚠️</span><span>تنبيه مهم:</span>
+          </h3>
+          <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+            تختلف خصائص Gemini وشروط استخدامها بحسب العمر والحساب والمنطقة. وفق إرشادات Google الحالية، يتطلب إنشاء الصور عمر 13 عامًا أو أكثر (أو العمر المعمول به في البلد)، بينما تعديل الصور غير متاح لمن هم دون 18 عامًا. يرجى اتباع تعليمات المدرسة وشروط الخدمة دائمًا.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="practice" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → السابق
+          </button>
+          <button type="button" data-go="close" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            التقييم وشهادة الإنجاز ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. التقييم وشهادة الإنجاز (close) ==================== -->
+    <section id="close" class="section-view">
+      <div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-royalPurple mb-2">التقييم وشهادة الإنجاز</h2>
+          <p class="text-slate-600 text-base">اختبر فهمك، ثم أصدر شهادة إنجازك الفاخرة واحفظها في جهازك أو اطبعها.</p>
+        </div>
+
+        <!-- الاختبار التفاعلي -->
+        <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-3">
+            <h3 class="text-xl font-extrabold text-royalDark">📝 اختبار الفهم السريع</h3>
+            <span id="quizScoreBadge" class="bg-purple-100 text-royalPurple font-extrabold px-4 py-1 rounded-full text-sm border border-purple-200">
+              النتيجة: 0 من 5
+            </span>
+          </div>
+          <div id="quizContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- ==================== شهادة الشكر والإنجاز الفاخرة ==================== -->
+        <div class="bg-gradient-to-br from-royalDark via-royalPurple to-deepPurple rounded-3xl p-5 sm:p-8 shadow-royal border-2 border-brightGold space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 text-white">
+            <div>
+              <span class="inline-block bg-sunYellow/20 text-sunYellow text-xs font-extrabold px-3 py-1 rounded-full mb-1">🎓 التوثيق والتكريم</span>
+              <h3 class="text-2xl font-black">شهادة شكر وإنجاز</h3>
+              <p class="text-purple-200 text-sm">عدّل الاسم في الحقل أدناه ليظهر مباشرة داخل الشهادة، ثم احفظها كصورة عالية الدقة أو اطبعها.</p>
+            </div>
+
+            <!-- حقل تخصيص اسم صاحب الشهادة -->
+            <div class="w-full sm:w-80">
+              <label for="certRecipientInput" class="block text-xs font-bold text-sunYellow mb-1">اسم صاحب الشهادة:</label>
+              <input id="certRecipientInput" type="text" placeholder="اكتب الاسم هنا..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white text-royalDark font-extrabold border-2 border-sunYellow focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- قالب الشهادة المزخرف -->
+          <div id="certificatePrintArea" class="certificate-frame rounded-2xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+            <!-- زخارف الزوايا العربية الهندسية عبر SVG -->
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 absolute top-3 right-3 text-warmGold opacity-85 pointer-events-none" viewBox="0 0 100 100" fill="none">
+              <path d="M5 5 H95 V20 H20 V95 H5 Z" fill="#3b0764"/>
+              <path d="M12 12 H85 V16 H16 V85 H12 Z" fill="#f59e0b"/>
+              <circle cx="30" cy="30" r="8" stroke="#d97706" stroke-width="2.5" fill="#fefce8"/>
+              <path d="M30 18 L34 26 L42 30 L34 34 L30 42 L26 34 L18 30 L26 26 Z" fill="#3b0764"/>
+            </svg>
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 absolute top-3 left-3 text-warmGold opacity-85 pointer-events-none -scale-x-100" viewBox="0 0 100 100" fill="none">
+              <path d="M5 5 H95 V20 H20 V95 H5 Z" fill="#3b0764"/>
+              <path d="M12 12 H85 V16 H16 V85 H12 Z" fill="#f59e0b"/>
+              <circle cx="30" cy="30" r="8" stroke="#d97706" stroke-width="2.5" fill="#fefce8"/>
+              <path d="M30 18 L34 26 L42 30 L34 34 L30 42 L26 34 L18 30 L26 26 Z" fill="#3b0764"/>
+            </svg>
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 absolute bottom-3 right-3 text-warmGold opacity-85 pointer-events-none -scale-y-100" viewBox="0 0 100 100" fill="none">
+              <path d="M5 5 H95 V20 H20 V95 H5 Z" fill="#3b0764"/>
+              <path d="M12 12 H85 V16 H16 V85 H12 Z" fill="#f59e0b"/>
+              <circle cx="30" cy="30" r="8" stroke="#d97706" stroke-width="2.5" fill="#fefce8"/>
+              <path d="M30 18 L34 26 L42 30 L34 34 L30 42 L26 34 L18 30 L26 26 Z" fill="#3b0764"/>
+            </svg>
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 absolute bottom-3 left-3 text-warmGold opacity-85 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 100 100" fill="none">
+              <path d="M5 5 H95 V20 H20 V95 H5 Z" fill="#3b0764"/>
+              <path d="M12 12 H85 V16 H16 V85 H12 Z" fill="#f59e0b"/>
+              <circle cx="30" cy="30" r="8" stroke="#d97706" stroke-width="2.5" fill="#fefce8"/>
+              <path d="M30 18 L34 26 L42 30 L34 34 L30 42 L26 34 L18 30 L26 26 Z" fill="#3b0764"/>
+            </svg>
+
+            <!-- الترويسة: الثانوية ٣١ -->
+            <div class="space-y-2 relative z-10 pt-1">
+              <div class="text-xl sm:text-3xl font-black text-royalDark tracking-wide">
+                الثانوية ٣١
+              </div>
+              <div class="inline-flex items-center gap-2 px-5 py-1 rounded-full bg-creamYellow border border-brightGold text-warmGold font-extrabold text-xs">
+                <span>✨</span>
+                <span>تقدير وتكريم للإبداع الرقمي</span>
+              </div>
+              <h4 class="font-serifAr text-4xl sm:text-6xl font-bold text-royalPurple pt-1 drop-shadow-sm">
+                شهادة شكر وإنجاز
+              </h4>
+              <p class="font-en text-xs sm:text-sm font-extrabold tracking-widest text-warmGold uppercase">
+                Certificate of Appreciation & Achievement
+              </p>
+            </div>
+
+            <!-- متن الشهادة (موجه للجنسين) -->
+            <div class="my-6 sm:my-8 space-y-3 max-w-2xl mx-auto relative z-10">
+              <p class="text-slate-700 text-base sm:text-lg font-bold">
+                تُمنح بكل فخر وتقدير للمشارك/ة المتميز/ة:
+              </p>
+              <div class="py-2 px-8 border-b-2 border-dashed border-warmGold inline-block min-w-[250px] sm:min-w-[380px]">
+                <span id="certRecipientDisplay" class="font-serifAr text-2xl sm:text-4xl font-bold text-royalDark">
+                  المبدع/ة المتميز/ة
+                </span>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-lg leading-relaxed pt-3 font-bold">
+                وذلك تقديرًا لإتمامه/ـا بنجاح متطلبات الورشة التدريبية التفاعلية في الذكاء الاصطناعي وتوليد الصور:
+                <span class="text-royalPurple font-black block sm:inline mt-1">«أبدع/ي مع نانو بنانا — Create with Nano Banana»</span>
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 font-bold pt-2">
+                تاريخ الإنجاز: <span id="certDateDisplay" class="text-royalPurple"></span>
+              </p>
+            </div>
+
+            <!-- الاعتماد والتوقيعات والختم الذهبي -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center pt-5 border-t border-amber-300/90 max-w-3xl mx-auto text-center relative z-10">
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-slate-500 block">إعداد المعلمة</span>
+                <span class="font-extrabold text-royalPurple text-base sm:text-lg block">هناء فيصل الحارثي</span>
+                <span class="text-[11px] text-warmGold font-bold">مقدّمة الورشة</span>
+              </div>
+
+              <!-- ختم ذهبي مزخرف في المنتصف -->
+              <div class="flex justify-center">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-warmGold via-sunYellow to-paleYellow border-4 border-royalPurple flex flex-col items-center justify-center shadow-md">
+                  <span class="text-lg sm:text-xl leading-none text-royalPurple">✨</span>
+                  <span class="text-[10px] font-black text-royalDark mt-0.5">معتمد</span>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-slate-500 block">مديرة المدرسة</span>
+                <span class="font-extrabold text-royalPurple text-base sm:text-lg block">عبير العبادي</span>
+                <span class="text-[11px] text-warmGold font-bold">اعتماد الإدارة</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- أزرار حفظ الشهادة كصورة أو طباعتها -->
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <button id="downloadCertPngBtn" type="button"
+              class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-sunYellow to-brightGold hover:opacity-95 text-royalDark font-extrabold text-base shadow-lg transition flex items-center gap-2">
+              <span>حفظ الشهادة كصورة في الجهاز (PNG) 📥</span>
+            </button>
+
+            <button id="printCertBtn" type="button"
+              class="px-7 py-3.5 rounded-xl bg-white hover:bg-purple-50 text-royalPurple font-extrabold text-base shadow-lg transition flex items-center gap-2 border-2 border-sunYellow">
+              <span>طباعة الشهادة / حفظ PDF 🖨️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- نموذج تقييم الورشة + تقرير الجلسة -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-creamYellow border-2 border-brightGold rounded-2xl p-6 shadow-card space-y-4">
+            <h3 class="text-xl font-extrabold text-royalDark">⭐ تقييم الورشة</h3>
+            <div>
+              <label for="ratingSelect" class="block text-sm font-extrabold text-royalPurple mb-1.5">مدى الاستفادة</label>
+              <select id="ratingSelect"
+                class="w-full px-4 py-2.5 rounded-xl border border-brightGold bg-white font-bold text-royalDark focus:outline-none">
+                <option value="ممتازة">ممتازة</option>
+                <option value="جيدة جدًا">جيدة جدًا</option>
+                <option value="جيدة">جيدة</option>
+                <option value="تحتاج إلى تطوير">تحتاج إلى تطوير</option>
+              </select>
+            </div>
+            <div>
+              <label for="feedbackInput" class="block text-sm font-extrabold text-royalPurple mb-1.5">ملاحظة أو اقتراح</label>
+              <textarea id="feedbackInput" rows="3" placeholder="اكتب رأيك أو مقترحك لتطوير الورشة..."
+                class="w-full px-4 py-2.5 rounded-xl border border-brightGold bg-white focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="bg-white border border-purple-200 rounded-2xl p-6 shadow-card flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-xl font-extrabold text-royalPurple mb-2">📄 تقرير الورشة</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                انسخ ملخصًا يتضمن بيانات الورشة، الأفكار التي أضيفت، ونتيجة التقييم.
+              </p>
+              <button id="copyReportBtn" type="button"
+                class="px-6 py-3 rounded-xl bg-royalPurple hover:bg-deepPurple text-sunYellow font-extrabold shadow-sm transition">
+                📋 نسخ تقرير الورشة
+              </button>
+            </div>
+            <pre id="reportPreview" class="hidden bg-purple-50/70 border border-purple-200 rounded-xl p-4 text-xs text-royalDark whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <div class="bg-creamYellow border border-brightGold rounded-2xl p-5 text-center font-bold text-royalDark text-sm sm:text-base">
+          تذكّر: الذكاء الاصطناعي أداة تساعد على الإبداع، أما الفكرة والاختيار والحكم الواعي فهي مسؤوليتك.
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+          <button type="button" data-go="safety" class="px-5 py-2.5 rounded-xl bg-white border border-purple-200 text-royalPurple font-bold hover:bg-purple-50 transition">
+            → السابق
+          </button>
+          <button type="button" data-go="card" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-royalPurple to-vividPurple hover:opacity-95 text-sunYellow font-extrabold shadow-md transition">
+            العودة إلى بطاقة البرنامج
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- التذييل -->
+  <footer class="text-center text-slate-600 text-xs sm:text-sm py-6 border-t border-purple-200/70 mt-8 bg-white/70">
+    <div class="font-black text-royalPurple">الثانوية ٣١ • أبدع مع نانو بنانا ✨ Create with Nano Banana</div>
+    <div class="mt-1 font-bold">إعداد المعلمة: هناء فيصل الحارثي • مديرة المدرسة: عبير العبادي</div>
+  </footer>
+
+  <!-- المنطق البرمجي والتفاعلي -->
+  <script>
+    const SECTIONS = [
+      { id: 'card', label: 'بطاقة البرنامج' },
+      { id: 'intro', label: 'التمهيد' },
+      { id: 'concepts', label: 'المفاهيم' },
+      { id: 'prompt', label: 'مختبر الأوامر' },
+      { id: 'practice', label: 'التطبيق' },
+      { id: 'safety', label: 'الاستخدام المسؤول' },
+      { id: 'close', label: 'التقييم والشهادة' }
+    ];
+
+    const CONCEPTS_DATA = [
+      { term: 'نانو بنانا (Nano Banana)', def: 'الاسم الشائع لنماذج توليد الصور وتحريرها فائقة السرعة ضمن منظومة Gemini.' },
+      { term: 'التوليد بالذكاء الاصطناعي', def: 'إنشاء محتوى بصري حقيقي وجديد اعتمادًا على وصف نصي أو مدخلات أخرى.' },
+      { term: 'الأمر النصي (Prompt)', def: 'تعليمات مكتوبة تصف الصورة المطلوبة وتفاصيلها بدقة.' },
+      { term: 'التكوين (Composition)', def: 'طريقة ترتيب العناصر داخل مساحة الصورة وأبعادها.' },
+      { term: 'الأسلوب الفني', def: 'الطابع البصري مثل التصوير الواقعي أو ثلاثي الأبعاد أو الألوان المائية.' },
+      { term: 'التحسين', def: 'توضيح الوصف أو تعديل الإضاءة والألوان للوصول إلى نتيجة أدق.' }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: 'ما المقصود بالأمر النصي (Prompt)؟',
+        options: ['اسم التطبيق', 'وصف وتعليمات للصورة المطلوبة', 'نوع الجهاز'],
+        correct: 1
+      },
+      {
+        q: 'أي وصف يساعد على نتيجة أوضح؟',
+        options: ['ارسم منظرًا', 'أنشئ حديقة وقت الشروق بألوان ذهبية وبنفسجية وتكوين أفقي', 'صورة جميلة فقط'],
+        correct: 1
+      },
+      {
+        q: 'ما التصرف المسؤول عند استخدام صور الآخرين؟',
+        options: ['رفعها دون إذن', 'مشاركة بياناتهم', 'احترام الخصوصية والحصول على الإذن المناسب'],
+        correct: 2
+      },
+      {
+        q: 'هل يجب التحقق من المعلومات داخل الصورة المولدة؟',
+        options: ['نعم، فقد تتضمن أخطاء', 'لا، الصور صحيحة دائمًا', 'لا حاجة للمراجعة'],
+        correct: 0
+      },
+      {
+        q: 'من يحدد الفكرة والتفاصيل المطلوبة؟',
+        options: ['المشارك الذي يكتب الأمر', 'الصورة نفسها', 'لا أحد'],
+        correct: 0
+      }
+    ];
+
+    const state = {
+      participantName: '',
+      teacher: 'هناء فيصل الحارثي',
+      principal: 'عبير العبادي',
+      audience: 'طالب/ة',
+      ideas: [],
+      quizAnswers: {}
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // إشعار منبثق (Toast)
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const toast = $('#toast');
+      $('#toastText').textContent = message;
+      $('#toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    // نسخ النصوص للحافظة مع معالجة أخطاء آمنة
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, '📋');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg, '📋'))
+            .catch(() => showToast('تعذّر النسخ تلقائيًا، يمكنك النسخ يدويًا', '⚠️'));
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // التنقل بين الأقسام وتحديث شريط التقدم
+    function navigateTo(sectionId) {
+      const topHeader = $('#topHeader');
+      if (sectionId === 'start') {
+        topHeader.classList.add('hidden');
+      } else {
+        topHeader.classList.remove('hidden');
+      }
+
+      $$('.section-view').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === sectionId);
+      });
+
+      const navContainer = $('#mainNav');
+      navContainer.innerHTML = SECTIONS.map((sec) => {
+        const isActive = sec.id === sectionId;
+        const activeClasses = isActive
+          ? 'bg-sunYellow text-royalDark font-extrabold shadow-sm'
+          : 'bg-white/5 text-creamYellow hover:bg-white/15 border border-brightGold/30 font-bold';
+        return `<button type="button" data-nav="${sec.id}" class="whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm transition ${activeClasses}">${sec.label}</button>`;
+      }).join('');
+
+      $$('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+
+      const idx = SECTIONS.findIndex((s) => s.id === sectionId);
+      const percentage = idx >= 0 ? ((idx + 1) / SECTIONS.length) * 100 : 0;
+      $('#progressBar').style.width = `${percentage}%`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $$('[data-go]').forEach((btn) => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.go));
+    });
+
+    // نموذج بدء الورشة
+    $('#loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.participantName = $('#participantNameInput').value.trim();
+      state.audience = $('#audienceSelect').value;
+
+      $('#whoBadge').textContent = `${state.participantName} • ${state.audience}`;
+      $('#audienceDisplay').textContent = state.audience;
+
+      if (state.participantName) {
+        $('#certRecipientInput').value = state.participantName;
+        $('#certRecipientDisplay').textContent = state.participantName;
+      }
+
+      navigateTo('card');
+      showToast(`أهلًا بك ${state.participantName} في ورشة نانو بنانا!`, '✨');
+    });
+
+    // نافذة تأكيد الجلسة الجديدة
+    $('#restartBtn').addEventListener('click', () => {
+      $('#confirmModal').classList.remove('hidden');
+      $('#confirmModal').classList.add('flex');
+    });
+
+    $('#cancelRestart').addEventListener('click', () => {
+      $('#confirmModal').classList.add('hidden');
+      $('#confirmModal').classList.remove('flex');
+    });
+
+    $('#confirmRestart').addEventListener('click', () => {
+      $('#confirmModal').classList.add('hidden');
+      $('#confirmModal').classList.remove('flex');
+
+      state.participantName = '';
+      state.ideas = [];
+      state.quizAnswers = {};
+
+      $('#participantNameInput').value = '';
+      $('#ideaInput').value = '';
+      $('#promptSubject').value = '';
+      $('#promptScene').value = '';
+      $('#promptLight').value = '';
+      $('#finalPromptEditor').value = '';
+      $('#reflectionInput').value = '';
+      $('#feedbackInput').value = '';
+      $('#certRecipientInput').value = '';
+      $('#certRecipientDisplay').textContent = 'المبدع/ة المتميز/ة';
+      $('#reportPreview').classList.add('hidden');
+      evaluatePromptQuality('');
+
+      renderIdeasBoard();
+      renderQuiz();
+      navigateTo('start');
+      showToast('تمت إعادة تعيين الجلسة بنجاح', '✨');
+    });
+
+    // ==================== لوحة الأفكار (التمهيد) ====================
+    function renderIdeasBoard() {
+      const board = $('#ideasBoard');
+      const countEl = $('#ideasCount');
+      countEl.textContent = `${state.ideas.length} ${state.ideas.length === 1 ? 'فكرة' : 'أفكار'}`;
+
+      if (state.ideas.length === 0) {
+        board.innerHTML = '<span class="text-slate-500 text-sm">ستظهر الأفكار هنا على شكل بطاقات تفاعلية…</span>';
+        return;
+      }
+
+      board.innerHTML = state.ideas.map((idea, idx) => `
+        <span class="inline-flex items-center gap-2 bg-white border-2 border-brightGold text-royalDark font-bold text-sm px-3.5 py-1.5 rounded-xl shadow-sm">
+          <span>💡 ${idea}</span>
+          <button type="button" data-del-idea="${idx}" aria-label="حذف الفكرة" class="text-rose-500 hover:text-rose-700 font-black text-base leading-none">×</button>
+        </span>
+      `).join('');
+
+      $$('[data-del-idea]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.delIdea);
+          state.ideas.splice(idx, 1);
+          renderIdeasBoard();
+        });
+      });
+    }
+
+    function addNewIdea() {
+      const input = $('#ideaInput');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('اكتب فكرة أولًا لإضافتها إلى اللوحة', '✍️');
+        return;
+      }
+      state.ideas.push(val);
+      input.value = '';
+      renderIdeasBoard();
+      showToast('تمت إضافة الفكرة إلى اللوحة', '💡');
+    }
+
+    $('#addIdeaBtn').addEventListener('click', addNewIdea);
+    $('#ideaInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addNewIdea();
+      }
+    });
+
+    // ==================== بطاقات القلب للمفاهيم ====================
+    function initFlipCards() {
+      const grid = $('#flipCardsGrid');
+      grid.innerHTML = CONCEPTS_DATA.map((item) => `
+        <div class="flip-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="flip-inner shadow-card rounded-2xl">
+            <div class="flip-front">
+              <span class="text-xs font-extrabold text-royalPurple bg-white/95 px-3 py-1 rounded-full mb-2 border border-brightGold">اضغط لكشف التعريف</span>
+              <h3 class="text-xl font-black text-royalDark">${item.term}</h3>
+            </div>
+            <div class="flip-back">
+              <span class="text-xs font-bold text-sunYellow mb-1.5">${item.term}</span>
+              <p class="text-sm sm:text-base leading-relaxed text-creamYellow">${item.def}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      $$('.flip-card').forEach((card) => {
+        const toggleCard = () => {
+          const flipped = card.classList.toggle('flipped');
+          card.setAttribute('aria-expanded', String(flipped));
+        };
+        card.addEventListener('click', toggleCard);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+    }
+
+    // ==================== مختبر بناء وتحليل الأوامر الاحترافية ====================
+    function evaluatePromptQuality(text) {
+      const badge = $('#promptQualityBadge');
+      const hint = $('#promptFeedbackHint');
+      const clean = text.trim();
+
+      if (!clean) {
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+        badge.textContent = 'مقياس جودة الأمر: بانتظار الكتابة';
+        hint.textContent = 'نصيحة: كلما شمل الوصف (الموضوع + المكان + الأسلوب + الإضاءة + التكوين) كانت النتيجة أدق وأجمل.';
+        return;
+      }
+
+      const words = clean.split(/\s+/).length;
+      const hasStyle = /(واقعي|توضيحية|ثلاثي|3D|مائية|ملصق|كرتوني|سينمائي)/i.test(clean);
+      const hasLightOrColor = /(إضاءة|ألوان|شروق|غروب|ذهبية|زرقاء|بنفسجية|دافئة|ناعمة|ساطعة)/i.test(clean);
+      const hasComposition = /(أفقي|عمودي|مربع|تكوين|16:9|9:16|1:1)/i.test(clean);
+
+      let score = 0;
+      if (words >= 5) score++;
+      if (words >= 12) score++;
+      if (hasStyle) score++;
+      if (hasLightOrColor) score++;
+      if (hasComposition) score++;
+
+      if (score >= 4) {
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400';
+        badge.textContent = 'مقياس جودة الأمر: ممتاز واحترافي 🌟 (5/5)';
+        hint.textContent = 'وصفك متكامل العناصر! انسخه الآن وجرّبه في نانو بنانا (Gemini).';
+      } else if (score >= 2) {
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-400';
+        badge.textContent = 'مقياس جودة الأمر: جيد (يمكن تحسينه) ✨';
+        hint.textContent = 'أضف تفاصيل حول الأسلوب الفني أو الإضاءة ونوع التكوين (أفقي/عمودي) لرفع دقة النتيجة.';
+      } else {
+        badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-900 border border-rose-300';
+        badge.textContent = 'مقياس جودة الأمر: مختصر جدًا ⚠️';
+        hint.textContent = 'الوصف قصير؛ حدّد المكان والأسلوب الفني والألوان للحصول على صورة واضحة.';
+      }
+    }
+
+    function buildPromptFromFields() {
+      const subject = $('#promptSubject').value.trim();
+      const scene = $('#promptScene').value.trim();
+      const style = $('#promptStyle').value;
+      const light = $('#promptLight').value.trim();
+      const ratioLabel = $('#promptRatio').selectedOptions[0].text;
+
+      if (!subject || !scene) {
+        showToast('أضف الموضوع والمكان أو المشهد أولًا', '⚠️');
+        return;
+      }
+
+      const built = `أنشئ صورة لـ ${subject}، في مشهد ${scene}، بأسلوب ${style}، مع ${light || 'تفاصيل متناسقة وإضاءة واضحة'}، بتكوين ${ratioLabel}. اجعل العناصر مرتبة وواضحة ومناسبة للاستخدام التعليمي.`;
+      $('#finalPromptEditor').value = built;
+      evaluatePromptQuality(built);
+      showToast('تمت صياغة الأمر النصي الاحترافي بنجاح!', '✨');
+    }
+
+    $('#buildPromptBtn').addEventListener('click', buildPromptFromFields);
+
+    $('#clearPromptBtn').addEventListener('click', () => {
+      $('#promptSubject').value = '';
+      $('#promptScene').value = '';
+      $('#promptLight').value = '';
+      $('#finalPromptEditor').value = '';
+      evaluatePromptQuality('');
+      showToast('تم مسح الحقول', '🧹');
+    });
+
+    $('#finalPromptEditor').addEventListener('input', (e) => {
+      evaluatePromptQuality(e.target.value);
+    });
+
+    // قوالب الإلهام السريعة
+    $$('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('#promptSubject').value = btn.dataset.subject || '';
+        $('#promptScene').value = btn.dataset.scene || '';
+        $('#promptStyle').value = btn.dataset.style || 'تصوير واقعي';
+        $('#promptLight').value = btn.dataset.light || '';
+        $('#promptRatio').value = btn.dataset.ratio || '16:9';
+        buildPromptFromFields();
+      });
+    });
+
+    $('#copyPromptBtn').addEventListener('click', () => {
+      const text = $('#finalPromptEditor').value.trim();
+      if (!text) {
+        showToast('لا يوجد نص لنسخه بعد، اكتب وصفًا أولًا', '⚠️');
+        return;
+      }
+      copyTextToClipboard(text, 'تم نسخ الأمر النصي إلى الحافظة');
+    });
+
+    // أزرار التحديات السريعة في قسم التطبيق
+    $$('.challenge-trigger-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const challengePrompt = btn.dataset.challenge;
+        const challengeRatio = btn.dataset.ratio || '1:1';
+        $('#finalPromptEditor').value = challengePrompt;
+        $('#promptRatio').value = challengeRatio;
+        evaluatePromptQuality(challengePrompt);
+        navigateTo('prompt');
+        showToast('تم نقل التحدي إلى المختبر! يمكنك تعديله أو نسخه الآن', '🚀');
+      });
+    });
+
+    // ==================== الاختبار التفاعلي ====================
+    function renderQuiz() {
+      const container = $('#quizContainer');
+      $('#quizScoreBadge').textContent = `النتيجة: 0 من ${QUIZ_DATA.length}`;
+
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => `
+        <div class="bg-purple-50/40 border border-purple-100 rounded-2xl p-4 sm:p-5">
+          <p class="font-extrabold text-royalDark text-base mb-3">${qIdx + 1}. ${item.q}</p>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${item.options.map((opt, optIdx) => `
+              <button type="button" data-q="${qIdx}" data-opt="${optIdx}"
+                class="quiz-option text-right px-4 py-3 rounded-xl bg-white hover:bg-creamYellow border border-purple-200 text-royalDark font-bold text-sm transition flex items-center justify-between">
+                <span>${opt}</span>
+                <span class="status-icon text-base"></span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      $$('.quiz-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const optIdx = Number(btn.dataset.opt);
+          if (state.quizAnswers[qIdx] !== undefined) return;
+
+          state.quizAnswers[qIdx] = optIdx;
+          const correctIdx = QUIZ_DATA[qIdx].correct;
+
+          $$(`.quiz-option[data-q="${qIdx}"]`).forEach((optionBtn) => {
+            optionBtn.disabled = true;
+            const currentOpt = Number(optionBtn.dataset.opt);
+            optionBtn.classList.remove('bg-white', 'hover:bg-creamYellow', 'border-purple-200');
+
+            if (currentOpt === correctIdx) {
+              optionBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+              optionBtn.querySelector('.status-icon').textContent = '✅';
+            } else if (optionBtn === btn) {
+              optionBtn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-950');
+              optionBtn.querySelector('.status-icon').textContent = '❌';
+            } else {
+              optionBtn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-400');
+            }
+          });
+
+          const correctCount = Object.entries(state.quizAnswers).filter(
+            ([k, v]) => QUIZ_DATA[k].correct === v
+          ).length;
+          $('#quizScoreBadge').textContent = `النتيجة: ${correctCount} من ${QUIZ_DATA.length}`;
+        });
+      });
+    }
+
+    // ==================== شهادة الشكر والإنجاز ====================
+    function initCertificate() {
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      $('#certDateDisplay').textContent = formattedDate;
+
+      const recipientInput = $('#certRecipientInput');
+      const recipientDisplay = $('#certRecipientDisplay');
+
+      recipientInput.addEventListener('input', () => {
+        const val = recipientInput.value.trim();
+        state.participantName = val;
+        recipientDisplay.textContent = val || 'المبدع/ة المتميز/ة';
+      });
+
+      $('#printCertBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      $('#downloadCertPngBtn').addEventListener('click', () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1600;
+          canvas.height = 1130;
+          const ctx = canvas.getContext('2d');
+
+          const bgGrad = ctx.createRadialGradient(800, 565, 100, 800, 565, 950);
+          bgGrad.addColorStop(0, '#ffffff');
+          bgGrad.addColorStop(0.68, '#fdfbf5');
+          bgGrad.addColorStop(1, '#fef3c7');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 1600, 1130);
+
+          ctx.strokeStyle = '#3b0764';
+          ctx.lineWidth = 26;
+          ctx.strokeRect(36, 36, 1528, 1058);
+
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(62, 62, 1476, 1006);
+
+          ctx.strokeStyle = '#581c87';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(78, 78, 1444, 974);
+
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(90, 90, 1420, 950);
+
+          const drawCorner = (x, y, sx, sy) => {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(sx, sy);
+            ctx.fillStyle = '#3b0764';
+            ctx.fillRect(0, 0, 90, 18);
+            ctx.fillRect(0, 0, 18, 90);
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(10, 10, 70, 5);
+            ctx.fillRect(10, 10, 5, 70);
+            ctx.beginPath();
+            ctx.arc(32, 32, 10, 0, Math.PI * 2);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.restore();
+          };
+          drawCorner(90, 90, 1, 1);
+          drawCorner(1510, 90, -1, 1);
+          drawCorner(90, 1040, 1, -1);
+          drawCorner(1510, 1040, -1, -1);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#1e0a3c';
+          ctx.font = 'bold 38px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('الثانوية ٣١', 800, 148);
+
+          ctx.fillStyle = '#fefce8';
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(610, 170, 380, 44, 22);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#d97706';
+          ctx.font = 'bold 21px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('✨ تقدير وتكريم للإبداع الرقمي', 800, 199);
+
+          ctx.fillStyle = '#3b0764';
+          ctx.font = 'bold 78px Amiri, Cairo, serif';
+          ctx.fillText('شهادة شكر وإنجاز', 800, 290);
+
+          ctx.fillStyle = '#d97706';
+          ctx.font = 'bold 20px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillText('CERTIFICATE OF APPRECIATION & ACHIEVEMENT', 800, 330);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 30px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('تُمنح بكل فخر وتقدير للمشارك/ة المتميز/ة:', 800, 408);
+
+          const recipientName = $('#certRecipientInput').value.trim() || 'المبدع/ة المتميز/ة';
+          ctx.fillStyle = '#1e0a3c';
+          ctx.font = 'bold 64px Amiri, Cairo, serif';
+          ctx.fillText(recipientName, 800, 495);
+
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([10, 8]);
+          ctx.beginPath();
+          ctx.moveTo(450, 524);
+          ctx.lineTo(1150, 524);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 26px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('وذلك تقديرًا لإتمامه/ـا بنجاح متطلبات الورشة التدريبية التفاعلية في الذكاء الاصطناعي وتوليد الصور:', 800, 590);
+
+          ctx.fillStyle = '#3b0764';
+          ctx.font = 'bold 34px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('«أبدع/ي مع نانو بنانا — Create with Nano Banana»', 800, 648);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 24px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText(`تاريخ الإنجاز: ${formattedDate}`, 800, 718);
+
+          ctx.strokeStyle = '#fcd34d';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(250, 784);
+          ctx.lineTo(1350, 784);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = 'bold 22px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('إعداد المعلمة', 1150, 848);
+
+          ctx.fillStyle = '#3b0764';
+          ctx.font = 'bold 32px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('هناء فيصل الحارثي', 1150, 895);
+
+          ctx.fillStyle = '#d97706';
+          ctx.font = 'bold 20px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('مقدّمة الورشة', 1150, 931);
+
+          ctx.fillStyle = '#facc15';
+          ctx.strokeStyle = '#3b0764';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(800, 888, 52, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#3b0764';
+          ctx.font = 'bold 26px Arial, sans-serif';
+          ctx.fillText('✨', 800, 885);
+          ctx.font = 'bold 18px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('معتمد', 800, 917);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = 'bold 22px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('مديرة المدرسة', 450, 848);
+
+          ctx.fillStyle = '#3b0764';
+          ctx.font = 'bold 32px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('عبير العبادي', 450, 895);
+
+          ctx.fillStyle = '#d97706';
+          ctx.font = 'bold 20px Cairo, Tajawal, Arial, sans-serif';
+          ctx.fillText('اعتماد الإدارة', 450, 931);
+
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.href = dataUrl;
+          link.download = `شهادة_ورشة_نانو_بنانا_${recipientName.replace(/[\s/]+/g, '_')}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          showToast('تم حفظ الشهادة كصورة في الجهاز بنجاح!', '🎓');
+        } catch (err) {
+          showToast('تعذّر تصدير صورة الشهادة، جرّب خيار الطباعة', '⚠️');
+        }
+      });
+    }
+
+    // نسخ تقرير الورشة
+    $('#copyReportBtn').addEventListener('click', () => {
+      const correctCount = Object.entries(state.quizAnswers).filter(
+        ([k, v]) => QUIZ_DATA[k].correct === v
+      ).length;
+
+      const reportText = [
+        '✨ الثانوية ٣١ • تقرير ورشة: أبدع مع نانو بنانا (Create with Nano Banana)',
+        '----------------------------------------------------------------------',
+        `• إعداد المعلمة: ${state.teacher}`,
+        `• مديرة المدرسة: ${state.principal}`,
+        `• المشارك: ${state.participantName || '—'}`,
+        `• الفئة المستهدفة: ${state.audience}`,
+        `• الأفكار الافتتاحية: ${state.ideas.length ? state.ideas.join('، ') : '—'}`,
+        `• نتيجة اختبار الفهم: ${correctCount} من ${QUIZ_DATA.length}`,
+        `• مدى الاستفادة: ${$('#ratingSelect').value}`,
+        `• ملاحظات ومقترحات: ${$('#feedbackInput').value.trim() || '—'}`
+      ].join('\n');
+
+      const preview = $('#reportPreview');
+      preview.textContent = reportText;
+      preview.classList.remove('hidden');
+
+      copyTextToClipboard(reportText, 'تم نسخ تقرير الورشة بنجاح');
+    });
+
+    // ==================== المؤقتات التنازلية ====================
+    function initTimers() {
+      $$('.timer-widget').forEach((widget) => {
+        const totalSeconds = Number(widget.dataset.minutes || 5) * 60;
+        let remaining = totalSeconds;
+        let timerId = null;
+
+        const display = widget.querySelector('.timer-display');
+        const toggleBtn = widget.querySelector('.timer-toggle');
+        const resetBtn = widget.querySelector('.timer-reset');
+
+        function updateDisplay() {
+          const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+          const secs = String(remaining % 60).padStart(2, '0');
+          display.textContent = `${mins}:${secs}`;
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+            toggleBtn.textContent = 'تشغيل';
+          } else {
+            if (remaining === 0) remaining = totalSeconds;
+            toggleBtn.textContent = 'إيقاف';
+            timerId = setInterval(() => {
+              remaining = Math.max(0, remaining - 1);
+              updateDisplay();
+              if (remaining === 0) {
+                clearInterval(timerId);
+                timerId = null;
+                toggleBtn.textContent = 'تشغيل';
+                showToast('انتهى وقت النشاط المحدد!', '⏰');
+              }
+            }, 1000);
+          }
+        });
+
+        resetBtn.addEventListener('click', () => {
+          clearInterval(timerId);
+          timerId = null;
+          remaining = totalSeconds;
+          updateDisplay();
+          toggleBtn.textContent = 'تشغيل';
+        });
+
+        updateDisplay();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFlipCards();
+      renderQuiz();
+      initTimers();
+      initCertificate();
+      navigateTo('start');
+    });
+  </script>
+</body>
+</html>
